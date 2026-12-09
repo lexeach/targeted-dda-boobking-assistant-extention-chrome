@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Targeted DDA Booking Assistant",
+  "version": "1.2.0",
+  "description": "Assistant with range (25-45) and specific flat numbers (5,9,12,52,78) + MongoDB auth",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": [
+    "https://eservices.dda.org.in/*",
+    "https://*.onrender.com/*",
+    "*://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "DDA Booking Assistant"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://eservices.dda.org.in/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DDA Booking Assistant</title>
+  <style>
+    body {
+      width: 330px;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 14px;
+      background: #f4f6f9;
+      color: #1f2937;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .title {
+      font-size: 15px;
+      font-weight: bold;
+    }
+    .badge {
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: bold;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .badge.on {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .toggle-btn {
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #16a34a;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .toggle-btn.on {
+      background: #dc2626;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .label {
+      font-size: 11px;
+      color: #6b7280;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .status-text {
+      font-size: 13px;
+      font-weight: bold;
+      color: #1d4ed8;
+    }
+    .sub-status {
+      font-size: 12px;
+      color: #374151;
+      margin-top: 4px;
+      word-break: break-word;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 7px 8px;
+      margin-top: 5px;
+      margin-bottom: 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+    .save-btn {
+      width: 100%;
+      padding: 8px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .secondary-btn {
+      flex: 1;
+      padding: 7px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #e5e7eb;
+      color: #111827;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .row-btns {
+      display: flex;
+      gap: 6px;
+    }
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 7px;
+      font-size: 12px;
+      font-weight: bold;
+      border: 1px solid #d1d5db;
+      border-radius: 5px;
+      background: #f9fafb;
+      color: #374151;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #1d4ed8;
+      color: #fff;
+      border-color: #1d4ed8;
+    }
+    .hint {
+      font-size: 11px;
+      color: #059669;
+      margin-top: 6px;
+      min-height: 14px;
+    }
+    .small-note {
+      font-size: 11px;
+      color: #6b7280;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">DDA Booking Assistant</div>
+    <div id="modeBadge" class="badge">OFF</div>
+  </div>
+
+  <button id="toggleBtn" class="toggle-btn" type="button">Turn ON Assistant</button>
+
+  <div class="card">
+    <div class="label">Current Process</div>
+    <div id="mainProcess" class="status-text">Idle (Assistant OFF)</div>
+    <div id="detailProcess" class="sub-status">Turn ON after booking page loads.</div>
+  </div>
+
+  <div class="card">
+    <div class="label">Step Progress (1 to 2)</div>
+    <div id="stepInfo" class="sub-status">Current Step: 1 / 2</div>
+  </div>
+
+  <div class="card">
+    <div class="label">Flat Range or Selected Numbers</div>
+    <input
+      id="flatFilterInput"
+      type="text"
+      placeholder="e.g. 25-45 or 5,9,12,52,78"
+    />
+    <div class="small-note">
+      Range: <b>25-45</b> &nbsp;|&nbsp; Selected: <b>5,9,12,52,78</b> (picks lowest available)
+    </div>
+    <button id="saveFilterBtn" class="save-btn" type="button" style="margin-top: 8px;">Save Flat Filter</button>
+    <div id="filterHint" class="hint"></div>
+  </div>
+
+  <div class="card">
+    <div class="label">Account & Admin Permission</div>
+
+    <div id="authTabsBox">
+      <div class="tab-bar">
+        <button id="tabLoginBtn" class="tab-btn active" type="button">Login</button>
+        <button id="tabRegisterBtn" class="tab-btn" type="button">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm">
+        <input id="loginEmailInput" type="email" placeholder="Email" required />
+        <input id="loginPasswordInput" type="password" placeholder="Password" required />
+        <button id="loginSubmitBtn" class="save-btn" type="submit">Login</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" style="display: none;">
+        <input id="registerNameInput" type="text" placeholder="Full Name" required />
+        <input id="registerEmailInput" type="email" placeholder="Email" required />
+        <input id="registerPasswordInput" type="password" placeholder="Password (min 4 chars)" required />
+        <button id="registerSubmitBtn" class="save-btn" type="submit">Create Account</button>
+      </form>
+    </div>
+
+    <div id="loggedInBox" style="display: none;">
+      <div id="userSummary" class="sub-status" style="margin-bottom: 8px;"></div>
+      <div class="row-btns">
+        <button id="checkPermBtn" class="save-btn" type="button">Check Permission</button>
+        <button id="logoutBtn" class="secondary-btn" type="button">Logout</button>
+      </div>
+    </div>
+
+    <div id="authHint" class="hint"></div>
+  </div>
+
+  <button id="resetBtn" class="secondary-btn" type="button" style="width: 100%;">Reset Step Counter</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>
